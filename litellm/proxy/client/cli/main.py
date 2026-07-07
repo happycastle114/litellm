@@ -10,6 +10,7 @@ from litellm.proxy.client.health import HealthManagementClient
 from .commands.agents import agent_commands
 from .commands.auth import get_stored_api_key, login, logout, whoami
 from .commands.chat import chat
+from .commands.codex_app import claude_desktop, codex_app, codex_auth_token
 from .commands.credentials import credentials
 from .commands.encryption import encryption
 from .commands.http import http
@@ -116,6 +117,9 @@ cli.add_command(keys)
 cli.add_command(teams)
 # Add the users command group
 cli.add_command(users)
+cli.add_command(codex_app)
+cli.add_command(codex_auth_token)
+cli.add_command(claude_desktop)
 # Add a top-level command per coding agent (claude, codex, opencode, ...)
 for agent_command in agent_commands():
     cli.add_command(agent_command)
